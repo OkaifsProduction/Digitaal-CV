@@ -1,314 +1,68 @@
-<!DOCTYPE html>
-<html lang="nl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GitHub-cv OkaifsProduction</title>
-<meta name="claude:search" content="Persoonlijk HTML-cv voor een administratief bediende en junior IT-profiel, met foto, talen, werkervaring, studies, IT-certificaten en 22 GitHub-projecten: websites voor lokale bedrijven, webapplicaties en een mobiele app. Je filtert de projecten per soort en bewaart de pagina als PDF met Ctrl+P. Donkerblauwe kop met een taalverdeling als balk, projectkaarten eronder. Ook bekend als portfolio of online cv.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light dark;--sea:#0a2540;--sky:#8fd3ff;--pink:#ff5c8a;--bg:light-dark(#ffffff,#071a2e);--ink:light-dark(#0a2540,#e8f2fb);--mute:light-dark(#4a5d72,#a9bccf);--line:light-dark(#dbe4ee,#1d3a58);--card:light-dark(#f5f8fb,#0d2440)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
-pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
-a{color:inherit}
-.wrap{max-width:1100px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
-.note{font-size:13px;color:var(--mute);margin:0}
-header{background:var(--sea);color:#fff;padding:36px 0 40px}
-header .note{color:#a9c6e0}
-.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:flex-start}
-h1{font-weight:300;font-size:clamp(40px,7vw,64px);line-height:1.05;margin:18px 0 6px;letter-spacing:-.01em}
-.role{font-size:clamp(18px,2.4vw,22px);color:var(--sky);margin:0 0 18px;font-weight:600}
-.contact{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:15px;color:#d6e6f4;margin:0;padding:0;list-style:none}
-.avail{background:var(--pink);color:#fff;border-radius:999px;padding:8px 16px;font-weight:700;font-size:15px;white-space:nowrap}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:32px;margin-top:34px;align-items:end}
-.big{font-size:clamp(56px,10vw,104px);font-weight:300;line-height:1;margin:0}
-.who{display:flex;gap:22px;align-items:center;flex-wrap:wrap}.who img{width:112px;height:112px;border-radius:50%;object-fit:cover;border:3px solid var(--sky);flex:none}
-.lang{display:grid;gap:6px;margin:0;padding:0;list-style:none}.lang li{display:grid;grid-template-columns:110px minmax(0,1fr) 80px;gap:10px;align-items:center;font-size:15px}.lang i{display:block;height:8px;border-radius:4px;background:var(--line)}.lang i b{display:block;height:100%;border-radius:4px;background:var(--pink)}.lang em{font-style:normal;color:var(--mute);font-size:13px}
-.refs{display:flex;flex-wrap:wrap;gap:8px 28px;margin:0;padding:0;list-style:none}.refs b{display:block}.refs span{color:var(--mute);font-size:15px}
-.skcols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}.skcol{border-top:3px solid var(--sea);padding-top:12px;display:grid;gap:14px;align-content:start}.skcol:last-child{border-color:var(--pink)}.skcol h3{margin:0;font-size:20px}.skcol h3 small{font-weight:400;color:var(--mute);font-size:15px}
-:root[data-theme=dark] .skcol:first-child{border-color:var(--sky)}
-@media(max-width:760px){.skcols{grid-template-columns:minmax(0,1fr)}}.sg b{display:block;font-size:15px;margin-bottom:6px}
-.figs{display:block}.figs .big{font-size:clamp(48px,7vw,84px)}
-.cert{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
-.cert div{border-top:3px solid var(--pink);padding-top:10px;break-inside:avoid}
-.cert h3{margin:0 0 6px;font-size:17px}
-.cert ul{margin:0;padding-left:18px;color:var(--mute);font-size:15px}
-.cert li{margin-bottom:3px}
-.tl li{break-inside:avoid}
-.tl h3 small{font-weight:400;color:var(--mute);font-size:15px}
-.big small{display:block;font-size:17px;font-weight:400;color:#cfe2f2;margin-top:8px;line-height:1.4}
-.bar{display:flex;height:22px;border-radius:4px;overflow:hidden;margin-bottom:14px}
-.bar span{display:block;height:100%}
-.legend{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px 18px;font-size:15px;margin:0;padding:0;list-style:none}
-.legend i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:8px;vertical-align:baseline}
-.legend b{font-weight:600;float:right;color:#cfe2f2}
-main section{padding:40px 0 8px}
-h2{font-size:clamp(26px,3.5vw,34px);line-height:1.1;margin:0 0 6px;font-weight:600}
-.lead{max-width:68ch;color:var(--mute);margin:0 0 22px}
-.profile{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px}
-.profile p{margin:0 0 12px;max-width:65ch}
-.skills{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
-.skills li{border:1px solid var(--line);border-radius:999px;padding:5px 13px;font-size:15px}
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
-.filters button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
-.filters button[aria-pressed=true]{background:var(--sea);color:#fff;border-color:var(--sea)}
-:root[data-theme=dark] .filters button[aria-pressed=true]{background:var(--sky);color:var(--sea);border-color:var(--sky)}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .filters button[aria-pressed=true]{background:var(--sky);color:var(--sea);border-color:var(--sky)}}
-button:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
-.repo{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 16px 12px;display:flex;flex-direction:column;break-inside:avoid}
-.repo p{margin:0 0 14px;font-size:15px;color:var(--mute);flex-grow:1}
-.meta{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding-top:8px}
-.meta b{font-weight:600;color:var(--ink)}
-.tag{font-size:12px;border:1px solid var(--line);border-radius:4px;padding:0 6px;margin-left:6px;color:var(--mute);font-weight:400;vertical-align:middle}
-.repo .stack2{font-size:13px;color:var(--mute);margin:-8px 0 12px}
-.contact a{text-decoration:none}
-.blank{border-bottom:2px dashed #8fd3ff;color:#cfe2f2}
-.repo h3{margin:0 0 4px;font-size:17px}
-.live{font-size:13px;font-weight:600;color:var(--ink)}
-.go{display:flex;align-items:center;gap:12px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
-.go .url{display:none}
-.pv{font:inherit;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
-.pv:hover{border-color:var(--pink)}
-#pvd{width:min(1200px,94vw);height:88vh;padding:0;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);overflow:hidden}
-#pvd[open]{display:flex;flex-direction:column}
-#pvd::backdrop{background:rgb(10 37 64/.6)}
-.pvbar{display:flex;align-items:center;gap:16px;padding:10px 14px;border-bottom:1px solid var(--line)}
-.pvbar h3{margin:0;font-size:16px;flex:1}.pvbar a{font-size:13px;font-weight:600;color:var(--ink)}
-.pvbar .x{font:inherit;background:none;border:0;color:var(--ink);font-size:18px;cursor:pointer;padding:2px 6px}
-#pvd iframe{flex:1;border:0;width:100%;background:#fff}
-.meta i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
-.tl{display:grid;gap:0;margin:0;padding:0;list-style:none}
-.tl li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid var(--line)}
-.tl span{color:var(--mute);font-size:15px}
-.tl h3{margin:0;font-size:17px}
-.tl p{margin:2px 0 0;color:var(--mute);font-size:15px}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
-.howto{background:var(--card);border-top:1px solid var(--line);margin-top:48px;padding:36px 0 48px}
-pre{background:var(--sea);color:#e8f2fb;padding:16px;border-radius:8px;font-size:14px;line-height:1.5}
-.copy{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:6px;border:0;background:var(--pink);color:#fff;font-weight:700;cursor:pointer;margin-bottom:10px}
-@media(max-width:760px){.hero,.profile,.two{grid-template-columns:minmax(0,1fr)}.tl li{grid-template-columns:minmax(0,1fr);gap:2px}}
-@media print{
-  @page{size:A4;margin:14mm}
-  :root{color-scheme:light}
-  body{font-size:11pt;background:#fff;color:#0a2540}
-  header{background:#fff;color:#0a2540;padding:0 0 10px;border-bottom:2px solid #0a2540}
-  header .note,.no-print,.howto,.filters{display:none!important}
-  h1{margin-top:0;font-size:30pt}.role{color:#1b5e9e}.contact{color:#333}.big small{color:#333}.legend b{color:#333}
-  .avail{border:1px solid #ff5c8a;background:#fff;color:#c2185b}
-  .hero{margin-top:14px;gap:20px}.big{font-size:44pt}
-  main section{padding:16px 0 0}
-  .grid{grid-template-columns:repeat(2,1fr);gap:8px}
-  .repo{background:#fff;padding:8px 10px 6px;display:flex!important}
-  .repo p{font-size:9pt;margin-bottom:4px;color:#333}.repo h3{font-size:10.5pt}
-  .grid{grid-template-columns:repeat(3,1fr)!important;gap:6px!important}
-  .repo .stack2,.meta,.go .live,.pv,#pvd{display:none!important}
-  .go{margin-top:2px;padding-top:2px;border:0}.go .url{display:inline;font-size:8pt;color:#333}
-  .tl li{padding:6px 0}.tl p,.tl span{font-size:9.5pt}.tl h3{font-size:10.5pt}
-  .lead{font-size:10pt;margin-bottom:8px}h2{font-size:16pt}
-  .skills li{font-size:9.5pt;padding:2px 8px}
-  .cert ul{font-size:9.5pt}.cert h3{font-size:11pt}.cert{gap:8px}
-  .profile p{font-size:10pt;margin-bottom:6px}
-  .who img{width:80px;height:80px}
-  .lang{break-inside:avoid}
-  .skcols{gap:16px}.skcol{gap:6px;break-inside:avoid}.skcol h3{font-size:12pt}.sg b{font-size:9.5pt;margin-bottom:2px}
-  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+﻿<!DOCTYPE html><html lang="nl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Timour Okaev - Administratief & Junior IT Portfolio</title><style>
+:root{--primary:#0f172a;--accent:#2563eb;--bg:#f8fafc;--card-bg:#ffffff;--text:#334155;--muted:#64748b;--border:#e2e8f0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.6;color:var(--text);background:var(--bg);margin:0;padding:2rem 1rem}
+.container{max-width:960px;margin:0 auto;background:var(--card-bg);padding:2.5rem;border-radius:10px;box-shadow:0 4px 12px rgba(0,0,0,.06)}
+header{border-bottom:2px solid var(--border);padding-bottom:1.5rem;margin-bottom:1.5rem;display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:1rem}
+h1{margin:0 0 .25rem 0;color:var(--primary);font-size:1.9rem}
+.subtitle{color:var(--accent);font-weight:600;margin:0 0 .5rem 0;font-size:1.05rem}
+.contact-line{font-size:.85rem;color:var(--muted);margin:0}
+.print-btn{background:var(--accent);color:#fff;border:none;padding:.65rem 1.2rem;border-radius:6px;cursor:pointer;font-weight:600;font-size:.9rem}
+.print-btn:hover{background:#1d4ed8}
+.intro{margin-bottom:1.8rem;font-size:.95rem;background:#f1f5f9;padding:1rem 1.25rem;border-radius:6px;border-left:4px solid var(--accent)}
+.controls{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;margin-bottom:1.2rem}
+h2{margin:0;color:var(--primary);font-size:1.3rem}
+.filter-group{display:flex;gap:.4rem;flex-wrap:wrap}
+.filter-btn{background:#f1f5f9;border:1px solid var(--border);color:var(--text);padding:.35rem .8rem;border-radius:20px;font-size:.8rem;font-weight:600;cursor:pointer}
+.filter-btn.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+.repo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(275px,1fr));gap:1.1rem}
+.repo-card{border:1px solid var(--border);border-radius:8px;padding:1.1rem;display:flex;flex-direction:column;justify-content:space-between;break-inside:avoid;background:#fff}
+.repo-header{display:flex;justify-content:space-between;align-items:flex-start;gap:.5rem;margin-bottom:.5rem}
+.repo-title{font-weight:700;color:var(--primary);text-decoration:none;font-size:1rem;word-break:break-word}
+a.repo-title:hover{color:var(--accent)}
+.visibility-badge{font-size:.68rem;padding:.15rem .45rem;border-radius:4px;font-weight:600;white-space:nowrap}
+.badge-public{background:#dcfce7;color:#166534}
+.badge-private{background:#f1f5f9;color:#475569;border:1px solid #cbd5e1}
+.repo-desc{font-size:.85rem;margin:0 0 1rem 0;flex-grow:1;color:#475569}
+.repo-meta{display:flex;justify-content:space-between;font-size:.75rem;color:var(--muted);border-top:1px solid var(--border);padding-top:.5rem}
+.lang-badge{font-weight:600;color:var(--accent)}
+@media print{body{background:none;padding:0;font-size:11pt}.container{box-shadow:none;padding:0;max-width:100%}.no-print{display:none!important}.intro{background:none;padding:0 0 0 .8rem}.repo-grid{grid-template-columns:repeat(2,1fr);gap:.7rem}.repo-card{padding:.75rem}}
+</style></head><body><div class="container"><header><div><h1>Timour Okaev</h1><p class="subtitle">Administratief Bediende & Junior IT-profiel | Projectportfolio</p><p class="contact-line">België • timourokaev@gmail.com • https://github.com</p></div><button class="print-btn no-print" onclick="window.print()">Opslaan als PDF / Printen</button></header><section class="intro"><strong>Profiel:</strong> Juridisch-administratief bediende overdag, bouwer van webapplicaties en AI-automatiseringen 's avonds. Gepassioneerd door het vertalen van administratieve processen naar praktische digitale oplossingen. Beschikbaar voor nieuwe uitdagingen vanaf zomer 2027.</section><main><div class="controls"><h2>Projecten & Repositories (<span id="repo-count">0</span>)</h2><div class="filter-group no-print"><button class="filter-btn active" onclick="filterRepos('ALL',this)">Alles</button><button class="filter-btn" onclick="filterRepos('TypeScript',this)">TypeScript</button><button class="filter-btn" onclick="filterRepos('JavaScript',this)">JavaScript</button><button class="filter-btn" onclick="filterRepos('HTML',this)">HTML / CSS</button></div></div><div id="repo-list" class="repo-grid"><p>Projecten laden...</p></div></main></div><script>
+const username='OkaifsProduction';
+const apiBase='https://api.'+'https://github.com';
+const privateProjects=[
+{name:'Ami-Legal',description:'Legal guardianship dashboard streamlining administrative mail coverage, case tracking, and client finances.',language:'TypeScript',isPrivate:true,url:null},
+{name:'Kotgenoot-App',description:'Student finance management app built with TypeScript to track shared expenses, budgets, and monthly bills.',language:'TypeScript',isPrivate:true,url:null},
+{name:'Mail-Wijs-Website',description:'Administrative workflow automation platform designed to optimize email handling and business ROI.',language:'HTML',isPrivate:true,url:null},
+{name:'Budget-Pal',description:'All-in-one personal finance dashboard consolidating accounts, bills, and savings goals into a clear overview.',language:'HTML',isPrivate:true,url:null},
+{name:'Finwise-Outreach-Website',description:'AI-powered sales prospecting and lead-tracking web tool designed for local business outreach.',language:'HTML',isPrivate:true,url:null},
+{name:'Islamic-Lifestyle-App',description:'TypeScript web application offering daily lifestyle tools, schedules, and personalized user utilities.',language:'TypeScript',isPrivate:true,url:null},
+{name:'Seliya-v2',description:'Second-generation TypeScript web application featuring an upgraded architecture and improved user workflow.',language:'TypeScript',isPrivate:true,url:null},
+{name:'Roomzi',description:'Interactive JavaScript web application for room management, booking, and interior space organization.',language:'JavaScript',isPrivate:true,url:null},
+{name:'Consult-Website-OkaifsP.',description:'Modern TypeScript consulting portfolio showcasing IT services, automation solutions, and client inquiries.',language:'TypeScript',isPrivate:true,url:null},
+{name:'Amicus-Consult',description:'Corporate website highlighting IT support services, web design solutions, and technical consultancy.',language:'HTML',isPrivate:true,url:null},
+{name:'Advocatenkantoor-Landingspagina',description:'Clean, professional landing page designed for law firm Eycken Marc with clear client contact flows.',language:'HTML',isPrivate:true,url:null},
+{name:'Vanhan-BV',description:'Professional business website tailored for an accountancy firm, focusing on clarity and client trust.',language:'HTML',isPrivate:true,url:null},
+{name:'Davinci-Beverst',description:'Responsive TypeScript web application for an Italian restaurant in Beverst, featuring digital menus and reservations.',language:'TypeScript',isPrivate:true,url:null},
+{name:'Photography-Website-Okaifs-Prod.',description:'Visual portfolio website built with HTML/CSS to showcase photography collections and booking options.',language:'HTML',isPrivate:true,url:null},
+{name:'Navalia-scroll-website',description:'Interactive boat sales showcase built with JavaScript featuring smooth scroll animations.',language:'JavaScript',isPrivate:true,url:null},
+{name:'navalia-Jachten',description:'Clean HTML/CSS web presentation tailored for yacht listings and maritime sales.',language:'HTML',isPrivate:true,url:null},
+{name:'Watch-Websites',description:'Collection of three distinct luxury watch e-commerce and showcase website templates.',language:'HTML',isPrivate:true,url:null},
+{name:'Moving-Company-LLC',description:'Structured, conversion-focused landing page designed for a moving and logistics company.',language:'HTML',isPrivate:true,url:null},
+{name:'Olivello-catering-Website',description:'Responsive catering business website highlighting menus, event packages, and quote requests.',language:'HTML',isPrivate:true,url:null},
+{name:'-t-Wit-Toreke',description:"Modern hospitality website built for Belgian restaurant 't Wit Toreke.",language:'HTML',isPrivate:true,url:null}
+];
+let allCombinedRepos=[];
+async function loadPortfolio(){
+let publicProjects=[];
+try{const res=await fetch(apiBase+username+'/repos?sort=updated&per_page=100');const data=await res.json();if(Array.isArray(data)){publicProjects=data.map(r=>({name:r.name,description:r.description||'Publieke GitHub repository.',language:r.language||'Code / Overig',isPrivate:false,url:r.html_url}));}}catch(e){}
+const publicNames=new Set(publicProjects.map(p=>p.name.toLowerCase()));
+allCombinedRepos=[...publicProjects,...privateProjects.filter(p=>!publicNames.has(p.name.toLowerCase()))];
+renderRepos(allCombinedRepos);
 }
-</style>
-</head>
-<body>
-<header>
-  <div class="wrap">
-    
-    <div class="top">
-      <div>
-        <div class="who"><img src="data:image/jpeg;base64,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" alt="Foto van Timour Okaev"><div><h1>Timour Okaev</h1>
-        <p class="role">Administratief bediende &amp; junior IT</p></div></div>
-        <ul class="contact">
-          <li>Bilzen-Hoeselt</li>
-          <li><a href="tel:+32470532162">0470/53.21.62</a></li>
-          <li><a href="mailto:timourokaev@gmail.com">timourokaev@gmail.com</a></li>
-          <li><a href="mailto:okaifsproduction@gmail.com">okaifsproduction@gmail.com</a></li>
-          <li><a href="https://github.com/OkaifsProduction">github.com/OkaifsProduction</a></li>
-        </ul>
-      </div>
-      <span class="avail">Beschikbaar vanaf zomer 2027</span>
-    </div>
-    <div class="hero">
-      <div class="figs"><p class="big"><span id="count">22</span><small>projecten op GitHub sinds maart 2026</small></p></div>
-      <div>
-        <div class="bar" id="bar"></div>
-        <ul class="legend" id="legend"></ul>
-      </div>
-    </div>
-  </div>
-</header>
-
-<main class="wrap">
-  <section class="profile">
-    <div>
-      <h2>Profiel</h2>
-      <p>Sinds 2024 ben ik secretaris bij een advocatenkantoor in Bilzen-Hoeselt: dossierbeheer, verslaggeving en de dagelijkse administratie. Eerder werkte ik een jaar als interim junior boekhouder bij boekhoudkantoor Vanhan in Tongeren, en was ik zes jaar vennoot in een eigen transportbedrijf. Ik spreek Nederlands, Frans, Engels, Russisch en Tsjetsjeens.</p>
-      <p>Op het advocatenkantoor groeide mijn interesse in workflows en automatisering. Zo kwam ik bij Claude en ChatGPT, waar ik nu dagelijks mee werk, allebei met een eigen abonnement, samen met Git, GitHub en de terminal.</p>
-      <p>Uit die interesse volg ik na mijn werk vrijblijvend cursussen in SQL, cybersecurity, IT-support, data en cloud, en bouwde ik websites en webapplicaties, onder meer voor een advocatenkantoor, een boekhoudkantoor en restaurants. Door met AI te werken leerde ik ze ook zelf online te zetten en een domeinnaam te koppelen of door te verwijzen, bij Netlify en Combell. Mijn vier weken vaderschapsverlof in de zomer van 2026 gebruikte ik ook om veel in te studeren en uit te testen.</p>
-      <p>Als ik een probleem zie, wil ik er meteen iets voor bouwen of een oplossing zoeken. Als hobby verken ik cybersecurity op Hack The Box, een oefenplatform voor ethisch hacken, waar ik nu op level 22 sta.</p>
-      <p>Ik zoek een functie als administratief bediende met IT-taken, of als junior in IT-support of applicatiebeheer.</p>
-    </div>
-    <div>
-      <h2>Talen</h2>
-      <ul class="lang" id="lang"></ul>
-    </div>
-  </section>
-
-  <section>
-    <h2>Vaardigheden</h2>
-    <div class="skcols" id="skills"></div>
-  </section>
-
-  <section>
-    <h2>Werkervaring</h2>
-    <ul class="tl" id="exp"></ul>
-  </section>
-
-  <section>
-    <h2>Certificaten</h2>
-    <p class="lead">Vrijblijvend na mijn werk behaald, uit interesse. Te bekijken op mijn LinkedIn-profiel.</p>
-    <div class="cert" id="cert"></div>
-  </section>
-
-  <section>
-    <h2>Projecten op GitHub</h2>
-    <p class="lead">Klik een soort om te filteren; bij afdrukken komt de huidige selectie op papier. Projecten met "privé" zijn alleen op aanvraag in te zien.</p>
-    <div class="filters no-print" id="filters"></div>
-    <div class="grid" id="grid"></div>
-  </section>
-
-  
-  <section class="profile">
-    <div>
-      <h2>Studies en opleidingen</h2>
-      <ul class="tl">
-        <li><span>Secundair</span><div><h3>Handelseconomie <small>· KAIPB, Ronse</small></h3><p>Getuigschrift. Het specialisatiejaar heb ik niet afgewerkt: ik ben gestopt en gaan werken.</p></div></li>
-        <li><span>Secundair</span><div><h3>Carrosserie <small>· Sint-Antoniuscollege, Gent</small></h3></div></li>
-        <li><span>VDAB</span><div><h3>Metaal en lassen <small>· METALMatch</small></h3><p>9 maanden: MIG/MAG, TIG, planlezen en technisch tekenen.</p></div></li>
-        <li><span>Opleiding</span><div><h3>Spouwmuurisolatie <small>· Knauf</small></h3><p>Materiaalgebruik en het isoleren van spouwmuren.</p></div></li>
-        <li><span>Cursus</span><div><h3>B2B-verkooptechnieken <small>· e-marketing en marketingstrategie</small></h3></div></li>
-        <li><span>Attest</span><div><h3>Animator <small>· jeugdanimator, BSP</small></h3></div></li>
-      </ul>
-    </div>
-    <div>
-      <h2>Referenties</h2>
-      <p class="lead">Contactgegevens op aanvraag.</p>
-      <ul class="refs">
-        <li><b>Vanhan BV</b><span>Boekhoudkantoor</span></li>
-        <li><b>Tot srl</b><span>Fotografie op maat</span></li>
-        <li><b>Okaev BV</b><span>Transport</span></li>
-        <li><b>LVEB</b><span>Seminaries en workshops</span></li>
-      </ul>
-    </div>
-  </section>
-</main>
-
-<section class="howto no-print">
-  <div class="wrap">
-    <h2>Waarom de projecten hier vast staan, en niet live geladen worden</h2>
-    <p class="lead">Van je 23 repositories zijn er 20 privé. Het script met <code>api.github.com/users/OkaifsProduction/repos</code> ziet alleen de 3 publieke, dus een werkgever zou bijna niets zien. Daarom staan alle projecten in deze pagina zelf. "Reverse-Engineer" heb ik weggelaten: er staat alleen een videobestand in. Als PDF bewaren: Ctrl+P (Cmd+P op Mac) en kies "Opslaan als PDF".</p>
-  </div>
-</section>
-
-<dialog id="pvd" class="no-print"><div class="pvbar"><h3></h3><a target="_blank" rel="noopener">Open in nieuw tabblad ↗</a><button type="button" class="x" aria-label="Sluiten">✕</button></div><iframe title="Live preview" loading="lazy" referrerpolicy="no-referrer"></iframe></dialog>
-<script>
-{
-const colors={TypeScript:'#8fd3ff',HTML:'#ff5c8a',JavaScript:'#ffd166'};
-const cats={Alle:null,Webapplicaties:'app',Websites:'site','Mobiele app':'mob',Oefening:'oef'};
-const langs2=[['Nederlands',5],['Russisch',5],['Tsjetsjeens',5],['Frans',4],['Engels',4]];
-const skills=[
-['Administratie','wat ik ken uit mijn werk',[
- ['Dossiers',['Dossierbeheer','Juridische documenten','Verslaggeving']],
- ['Kantoor',['Correspondentie','Agendabeheer','Kantoororganisatie','Klantcontact']],
- ['Boekhouding',['Journaalposten','Debiteuren en crediteuren','Loonlijst','Financiële rapporten']],
- ['Software',['Microsoft Office']]]],
-['IT','wat ik geleerd heb en nog leer',[
- ['Dagelijks',['Claude (chat, Code en Design)','ChatGPT','Git & GitHub','Terminal, lokaal werken']],
- ['Certificaten',['SQL','Cybersecurity','IT-support','Cloud','Data']],
- ['Websites',['Zelf bouwen met AI','Hosting op Netlify en Combell','Domeinnaam koppelen en doorverwijzen','Hosting aanpassen en verlengen']],
- ['Mee geëxperimenteerd',['HTML & CSS','JavaScript','n8n','Expo Go','Supabase','Hack The Box (hobby)']]]]
-];
-const exp=[
-['aug. 2024 – nu','Juridisch-administratief medewerker (secretaris)','Advocatenkantoor Marc Eycken, Bilzen-Hoeselt','Beheer van dossiers en juridische documenten, opvolging van correspondentie, agendabeheer en algemene kantoororganisatie. Ook juridisch opzoekwerk en controle van bronnen.'],
-['2026 – nu','Webontwikkeling en fotografie, naast mijn job','Okaifs Production','Websites en webapplicaties voor lokale bedrijven; zie de projecten hieronder.'],
-['feb. 2018 – jun. 2024','Vennoot en chauffeur, daarna aandeelhouder','Okaev BV / TAT Transport, Ronse','Pakketleveringen en expresleveringen in binnen- en buitenland, met de administratie die erbij hoort.'],
-['jun. 2021 – feb. 2024','Freelance fotograaf en eventondersteuning','Tot srl','Fotografie van seminaries, evenementen en bedrijfsreportages, met technische ondersteuning. Foto\'s bewerkt in Lightroom en Photoshop, grote reeksen in batch verwerkt en video gemonteerd in DaVinci Resolve.'],
-['jul. 2021 – dec. 2023','Bedrijfsconciërge en privéchauffeur','Vanhan BV, Tongeren','Na mijn interim in de boekhouding doorgestroomd binnen Vanhan. Toezicht, orde, netheid en veiligheid op het bedrijfsterrein.'],
-['aug. 2020 – jul. 2021','Junior boekhouder (interim, 1 jaar)','Vanhan BV, boekhoudkantoor, Tongeren','Financiële transacties van klanten opvolgen, vastleggen en rapporteren. Journaalposten boeken, debiteuren en crediteuren bijhouden, de maandelijkse loonlijst betalen en financiële rapporten voorbereiden. Klantbezoeken bij bestaande en nieuwe klanten.'],
-['aug. 2016 – aug. 2017','Industrieel lasser','Actum Services, Gent','Onderhoud bij productiebedrijven, als onderaannemer aan de hoogovens van ArcelorMittal Gent. Staalconstructies vervaardigen, werken op hoogte.'],
-['mrt. 2015 – feb. 2016','Handelsvertegenwoordiger online marketing','AFE Benelux, Brussel','Producten en diensten online promoten en verkopen via sociale media en andere online kanalen; klantrelaties opbouwen en verkoopkansen zoeken.'],
-['2014','Medewerker spouwmuurisolatie','RD Bouw (Eco-isolatie)','Na-isoleren van spouwmuren en zolders door glaswol- of papiervlokken in te blazen.'],
-['eerder','Andere jobs','Productie en horeca','Arbeider bij Unilin, Vandewiele Rubber, IVC Group en Van Gansewinkel. Horeca onder meer bij De Zwadderkotmolen (ober en zaalverantwoordelijke).']
-];
-const certs=[
-['Cisco','aug. 2026',['IT Customer Support Basics','Introduction to Cybersecurity','Cyber Threat Management']],
-['Google','aug. 2026',['Foundations of Cybersecurity']],
-['Coursera','sep. 2026',['Understanding Basic SQL Syntax','Step Into SQL with Jupyter Notebooks','Manipulating Data with SQL']],
-['IBM','aug. 2026',['Data Literacy','Getting Started with Data','AI Fundamentals: Foundations for Understanding AI']],
-['Anthropic','okt. 2026',['Claude 101','AI Fluency: Framework and Foundations','AI Fluency for Small Businesses']],
-['Codio','mrt. 2026',['Cloud Computing Primer for Semi-tech and Business Learners (specialisatie)','Infrastructure as a Service (IaaS)','Platform as a Service (PaaS)','Software as a Service (SaaS)']]
-];
-// [naam, titel, beschrijving, hoofdtaal, technieken, soort, laatst bijgewerkt, privé, live-link, laat geen inbedding toe]
-const repos=[
-['Ami-Legal','Ami Legal','Dashboard voor bewindvoering: post, financiën en dossiers van cliënten op één plek.','TypeScript','TypeScript, PostgreSQL','app','2026-12',1,'https://ami-legal.netlify.app'],
-['Finwise-Outreach-Website','Finwise','Prospectietool voor Belgische dienstverleners: leads zoeken in de KBO, AI-mails opstellen en opvolgen. Met login en Stripe-abonnement.','HTML','Supabase, Stripe, Claude API','app','2026-12',1,'https://finwiseconsult.netlify.app'],
-['Seliya-v2','Seliya, versie 2','Nederlandstalige gebeds- en lifestyle-app, tweede versie.','TypeScript','Expo, React Native','mob','2026-12',1],
-['Islamic-Lifestyle-App','Seliya, versie 1','Eerste versie van de gebeds- en lifestyle-app, gebouwd met Expo en Expo Router.','TypeScript','Expo, React Native','mob','2026-12',1],
-['Consult-Website-OkaifsP.','Okaif Consult','Website met klantenportaal voor een AI-adviesbureau, tweetalig, met login.','TypeScript','Next.js 14, Tailwind, Netlify','app','2026-12',1,'https://okaifs-consult.netlify.app',1],
-['Photography-Website-Okaifs-Prod.','Okaifs Production','Website van mijn eigen foto- en videostudio, met projecten, galerij en boekingspagina.','HTML','HTML, JavaScript','site','2026-12',1,'https://okaifsproduction.netlify.app'],
-['Paradise_Nursery','Paradise Nursery','Webwinkel voor kamerplanten met catalogus en winkelmandje dat totalen live berekent.','JavaScript','React, Redux','oef','2026-11',0],
-['Advocatenkantoor-Landingspagina','Advocatenkantoor Eycken','Website voor een advocaat in Bilzen-Hoeselt, opgebouwd als een tijdschrift met afspraakformulier.','HTML','HTML, CSS, JavaScript','site','2026-11',1],
-['Amicus-Consult','Amicus Consult','Website en huisstijl voor IT-beheer en webdesign voor kleine bedrijven in Vlaanderen.','HTML','HTML, JavaScript, Netlify','site','2026-11',1,'https://amicusconsult.netlify.app'],
-['Davinci-Beverst','Da Vinci Beverst','Website voor een Italiaans restaurant: menukaart, online afhaalbestellingen met kaartbetaling en reservaties.','TypeScript','TypeScript, PostgreSQL','app','2026-11',1,'https://davinci-bilzen.netlify.app',1],
-['Vanhan-BV','Vanhan','Website voor een boekhoud- en fiscaal kantoor in Tongeren, in twee ontwerpvoorstellen.','HTML','HTML, CSS','site','2026-11',1],
-['LB-Tattoo','Laura Buekers Tattoo','Website voor een tattoostudio in Wellen, met twee voorstellen voor de homepagina.','JavaScript','HTML, CSS, JavaScript','site','2026-10',0,'https://lb-tattoo-wellen.netlify.app'],
-['Mail-Wijs-Website','MailWijs','Landingspagina voor e-mailautomatisering voor scholen.','HTML','HTML, Netlify','site','2026-10',1],
-['Navalia-scroll-website','Navalia, scrollwebsite','Scrollwebsite voor een jachtwerf die boten verkoopt.','JavaScript','JavaScript, CSS','site','2026-10',1],
-['navalia-Jachten','Navalia Jachtwerf','Website voor een jachtwerf in Lummen: onderhoud, renovatie, nieuwbouw en stalling.','HTML','HTML','site','2026-10',1,'https://navalia-jachten.netlify.app'],
-['Watch-Websites','Drie horlogewebsites','Drie losse websites in drie stijlen voor een handel in tweedehands luxehorloges.','HTML','HTML, CSS','site','2026-10',1],
-['Roomzi','Roomzi','Webproject in JavaScript, HTML en CSS.','JavaScript','JavaScript, CSS','site','2026-10',1,'https://roomzi.netlify.app'],
-['Moving-Company-LLC','KBTS Express','Website voor een verhuisfirma met negen diensten en een offerteformulier.','HTML','HTML, Python','site','2026-10',1],
-['Budget-Pal','Budget Pal','Persoonlijk financieel dashboard: rekeningen, facturen en spaardoelen, met geautomatiseerde tests.','HTML','JavaScript, Playwright','app','2026-10',1],
-['Olivello-catering-Website','Olivello Catering','Website voor een cateraar in Limburg met menu en offerteformulier, plus het klantvoorstel.','HTML','HTML','site','2026-10',1,'https://olivello-caterning.netlify.app'],
-['-t-Wit-Toreke',"'t Wit Toreke",'Website voor een restaurant in Aarschot: reserveren, menukaarten en events.','HTML','HTML, CSS, JavaScript','site','2026-10',1,'https://twittoreke.netlify.app',1],
-['Kotgenoot-App','Kotgenoot','App die studenten helpt met hun financiën.','TypeScript','TypeScript, Cloudflare','app','2026-10',1]
-];
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmt=d=>new Date(d+'-15T12:00').toLocaleDateString('nl-BE',{month:'short',year:'numeric'});
-document.getElementById('count').textContent=repos.length;
-document.getElementById('exp').innerHTML=exp.map(([d,f,w,t])=>`<li><span>${esc(d)}</span><div><h3>${esc(f)} <small>· ${esc(w)}</small></h3><p>${esc(t)}</p></div></li>`).join('');
-document.getElementById('cert').innerHTML=certs.map(([o,d,l])=>`<div><h3>${esc(o)} <span class="tag">${esc(d)}</span></h3><ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
-document.getElementById('lang').innerHTML=langs2.map(([l,n])=>`<li>${esc(l)}<i><b style="width:${n*20}%"></b></i><em>${n===5?'vloeiend':'zeer goed'}</em></li>`).join('');
-document.getElementById('skills').innerHTML=skills.map(([t,sub,gs])=>`<div class="skcol"><h3>${esc(t)} <small>· ${esc(sub)}</small></h3>${gs.map(([g,l])=>`<div class="sg"><b>${esc(g)}</b><ul class="skills">${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div>`).join('');
-const tally={};repos.forEach(r=>tally[r[3]]=(tally[r[3]]||0)+1);
-const langs=Object.entries(tally).sort((a,b)=>b[1]-a[1]);
-document.getElementById('bar').innerHTML=langs.map(([l,n])=>`<span style="width:${n/repos.length*100}%;background:${colors[l]}" title="${l}"></span>`).join('');
-document.getElementById('legend').innerHTML=langs.map(([l,n])=>`<li><i style="background:${colors[l]}"></i>${l}<b>${n}</b></li>`).join('');
-const grid=document.getElementById('grid'),fil=document.getElementById('filters');
-let cur='Alle';
-function draw(){
-  const list=cats[cur]?repos.filter(r=>r[5]===cats[cur]):repos;
-  grid.innerHTML=list.map(([n,t,d,l,tech,c,u,p,live,nf])=>`<div class="repo"><h3>${esc(t)}${p?'<span class="tag">privé</span>':''}</h3><p>${esc(d)}</p><p class="stack2">${esc(tech)}</p><div class="meta"><span><i style="background:${colors[l]}"></i><b>${esc(n)}</b></span><span>${fmt(u)}</span></div>${live?`<div class="go"><a class="live" href="${esc(live)}" target="_blank" rel="noopener">Bekijk live ↗</a>${nf?'':`<button type="button" class="pv" data-u="${esc(live)}" data-t="${esc(t)}">Preview</button>`}<span class="url">${esc(live.replace(/^https?:\/\/(www\.)?/,''))}</span></div>`:''}</div>`).join('');
-  fil.innerHTML=Object.keys(cats).map(k=>`<button aria-pressed="${k===cur}" data-c="${k}">${k}</button>`).join('');
+function renderRepos(repos){
+const list=document.getElementById('repo-list');list.innerHTML='';document.getElementById('repo-count').textContent=repos.length;
+repos.forEach(r=>{const card=document.createElement('div');card.className='repo-card';const t=r.url?`<a href="${r.url}" target="_blank" class="repo-title">${r.name} ↗</a>`:`<span class="repo-title">${r.name}</span>`;const b=r.isPrivate?`<span class="visibility-badge badge-private">Privéproject</span>`:`<span class="visibility-badge badge-public">Public</span>`;card.innerHTML=`<div><div class="repo-header">${t}${b}</div><p class="repo-desc">${r.description}</p></div><div class="repo-meta"><span class="lang-badge">${r.language}</span><span>${r.isPrivate?'Code op aanvraag':'GitHub Repo'}</span></div>`;list.appendChild(card);});
 }
-const dlg=document.getElementById('pvd'),ifr=dlg.querySelector('iframe');
-grid.addEventListener('click',e=>{const b=e.target.closest('.pv');if(!b)return;
-  ifr.src=b.dataset.u;dlg.querySelector('h3').textContent=b.dataset.t;dlg.querySelector('a').href=b.dataset.u;dlg.showModal()});
-dlg.addEventListener('close',()=>{ifr.src='about:blank'});
-dlg.querySelector('.x').addEventListener('click',()=>dlg.close());
-dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
-fil.addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=b.dataset.c;draw()}});
-draw();
-}
-</script>
-</body>
-</html>
+function filterRepos(lang,btn){document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');renderRepos(lang==='ALL'?allCombinedRepos:allCombinedRepos.filter(r=>r.language&&r.language.toLowerCase()===lang.toLowerCase()));}
+loadPortfolio();
+</script></body></html>
