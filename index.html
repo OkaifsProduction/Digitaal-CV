@@ -26,7 +26,7 @@ h1{font-weight:300;font-size:clamp(40px,7vw,64px);line-height:1.05;margin:18px 0
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:32px;margin-top:34px;align-items:end}
 .big{font-size:clamp(56px,10vw,104px);font-weight:300;line-height:1;margin:0}
 .who{display:flex;gap:22px;align-items:center;flex-wrap:wrap}.who img{width:112px;height:112px;border-radius:50%;object-fit:cover;border:3px solid var(--sky);flex:none}
-.lang{display:grid;gap:6px;margin:0;padding:0;list-style:none}.lang li{display:grid;grid-template-columns:110px minmax(0,1fr) 80px;gap:10px;align-items:center;font-size:15px}.lang i{display:block;height:8px;border-radius:4px;background:var(--line)}.lang i b{display:block;height:100%;border-radius:4px;background:var(--pink)}.lang em{font-style:normal;color:var(--mute);font-size:13px}
+.lang{display:grid;gap:12px;margin:0;padding:0;list-style:none}.lang li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:2px 10px;align-items:center;font-size:15px}.lang i{display:block;height:8px;border-radius:4px;background:var(--line)}.lang i b{display:block;height:100%;border-radius:4px;background:var(--pink)}.lang em{grid-column:2;font-style:normal;color:var(--mute);font-size:13px}
 .refs{display:flex;flex-wrap:wrap;gap:8px 28px;margin:0;padding:0;list-style:none}.refs b{display:block}.refs span{color:var(--mute);font-size:15px}
 .skcols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}.skcol{border-top:3px solid var(--sea);padding-top:12px;display:grid;gap:14px;align-content:start}.skcol:last-child{border-color:var(--pink)}.skcol h3{margin:0;font-size:20px}.skcol h3 small{font-weight:400;color:var(--mute);font-size:15px}
 :root[data-theme=dark] .skcol:first-child{border-color:var(--sky)}
@@ -217,7 +217,7 @@ pre{background:var(--sea);color:#e8f2fb;padding:16px;border-radius:8px;font-size
 {
 const colors={TypeScript:'#8fd3ff',HTML:'#ff5c8a',JavaScript:'#ffd166'};
 const cats={Alle:null,Webapplicaties:'app',Websites:'site','Mobiele app':'mob',Oefening:'oef'};
-const langs2=[['Nederlands',5],['Russisch',5],['Tsjetsjeens',5],['Frans',4],['Engels',4]];
+const langs2=[['Nederlands',5,'spreken en schrijven: zeer goed'],['Russisch',5,'spreken en schrijven: zeer goed'],['Tsjetsjeens',5,'spreken en schrijven: zeer goed'],['Frans',3.5,'spreken: goed · schrijven: gemiddeld'],['Engels',4,'zeer goed']];
 const skills=[
 ['Administratie','wat ik ken uit mijn werk',[
  ['Dossiers',['Dossierbeheer','Juridische documenten','Verslaggeving']],
@@ -280,7 +280,7 @@ const fmt=d=>new Date(d+'-15T12:00').toLocaleDateString('nl-BE',{month:'short',y
 document.getElementById('count').textContent=repos.length;
 document.getElementById('exp').innerHTML=exp.map(([d,f,w,t])=>`<li><span>${esc(d)}</span><div><h3>${esc(f)} <small>· ${esc(w)}</small></h3><p>${esc(t)}</p></div></li>`).join('');
 document.getElementById('cert').innerHTML=certs.map(([o,d,l])=>`<div><h3>${esc(o)} <span class="tag">${esc(d)}</span></h3><ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
-document.getElementById('lang').innerHTML=langs2.map(([l,n])=>`<li>${esc(l)}<i><b style="width:${n*20}%"></b></i><em>${n===5?'vloeiend':'zeer goed'}</em></li>`).join('');
+document.getElementById('lang').innerHTML=langs2.map(([l,n,t])=>`<li>${esc(l)}<i><b style="width:${n*20}%"></b></i><em>${esc(t)}</em></li>`).join('');
 document.getElementById('skills').innerHTML=skills.map(([t,sub,gs])=>`<div class="skcol"><h3>${esc(t)} <small>· ${esc(sub)}</small></h3>${gs.map(([g,l])=>`<div class="sg"><b>${esc(g)}</b><ul class="skills">${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div>`).join('');
 const tally={};repos.forEach(r=>tally[r[3]]=(tally[r[3]]||0)+1);
 const langs=Object.entries(tally).sort((a,b)=>b[1]-a[1]);
