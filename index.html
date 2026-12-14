@@ -69,6 +69,17 @@ button:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
 .blank{border-bottom:2px dashed #8fd3ff;color:#cfe2f2}
 .repo h3{margin:0 0 4px;font-size:17px}
 .live{font-size:13px;font-weight:600;color:var(--ink)}
+.go{display:flex;align-items:center;gap:12px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.go .url{display:none}
+.pv{font:inherit;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.pv:hover{border-color:var(--pink)}
+#pvd{width:min(1200px,94vw);height:88vh;padding:0;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);overflow:hidden}
+#pvd[open]{display:flex;flex-direction:column}
+#pvd::backdrop{background:rgb(10 37 64/.6)}
+.pvbar{display:flex;align-items:center;gap:16px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.pvbar h3{margin:0;font-size:16px;flex:1}.pvbar a{font-size:13px;font-weight:600;color:var(--ink)}
+.pvbar .x{font:inherit;background:none;border:0;color:var(--ink);font-size:18px;cursor:pointer;padding:2px 6px}
+#pvd iframe{flex:1;border:0;width:100%;background:#fff}
 .meta i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
 .tl{display:grid;gap:0;margin:0;padding:0;list-style:none}
 .tl li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid var(--line)}
@@ -94,7 +105,8 @@ pre{background:var(--sea);color:#e8f2fb;padding:16px;border-radius:8px;font-size
   .repo{background:#fff;padding:8px 10px 6px;display:flex!important}
   .repo p{font-size:9pt;margin-bottom:4px;color:#333}.repo h3{font-size:10.5pt}
   .grid{grid-template-columns:repeat(3,1fr)!important;gap:6px!important}
-  .repo .stack2,.meta{display:none!important}
+  .repo .stack2,.meta,.go .live,.pv,#pvd{display:none!important}
+  .go{margin-top:2px;padding-top:2px;border:0}.go .url{display:inline;font-size:8pt;color:#333}
   .tl li{padding:6px 0}.tl p,.tl span{font-size:9.5pt}.tl h3{font-size:10.5pt}
   .lead{font-size:10pt;margin-bottom:8px}h2{font-size:16pt}
   .skills li{font-size:9.5pt;padding:2px 8px}
@@ -207,6 +219,7 @@ pre{background:var(--sea);color:#e8f2fb;padding:16px;border-radius:8px;font-size
   </div>
 </section>
 
+<dialog id="pvd" class="no-print"><div class="pvbar"><h3></h3><a target="_blank" rel="noopener">Open in nieuw tabblad ↗</a><button type="button" class="x" aria-label="Sluiten">✕</button></div><iframe title="Live preview" loading="lazy" referrerpolicy="no-referrer"></iframe></dialog>
 <script>
 {
 const colors={TypeScript:'#8fd3ff',HTML:'#ff5c8a',JavaScript:'#ffd166'};
@@ -243,25 +256,25 @@ const certs=[
 ['Anthropic','okt. 2026',['Claude 101','AI Fluency: Framework and Foundations','AI Fluency for Small Businesses']],
 ['Codio','mrt. 2026',['Cloud Computing Primer for Semi-tech and Business Learners (specialisatie)','Infrastructure as a Service (IaaS)','Platform as a Service (PaaS)','Software as a Service (SaaS)']]
 ];
-// [naam, titel, beschrijving, hoofdtaal, technieken, soort, laatst bijgewerkt, privé, live-link]
+// [naam, titel, beschrijving, hoofdtaal, technieken, soort, laatst bijgewerkt, privé, live-link, laat geen inbedding toe]
 const repos=[
-['Ami-Legal','Ami Legal','Dashboard voor bewindvoering: post, financiën en dossiers van cliënten op één plek.','TypeScript','TypeScript, PostgreSQL','app','2026-12',1],
-['Finwise-Outreach-Website','Finwise','Prospectietool voor Belgische dienstverleners: leads zoeken in de KBO, AI-mails opstellen en opvolgen. Met login en Stripe-abonnement.','HTML','Supabase, Stripe, Claude API','app','2026-12',1],
+['Ami-Legal','Ami Legal','Dashboard voor bewindvoering: post, financiën en dossiers van cliënten op één plek.','TypeScript','TypeScript, PostgreSQL','app','2026-12',1,'https://ami-legal.netlify.app'],
+['Finwise-Outreach-Website','Finwise','Prospectietool voor Belgische dienstverleners: leads zoeken in de KBO, AI-mails opstellen en opvolgen. Met login en Stripe-abonnement.','HTML','Supabase, Stripe, Claude API','app','2026-12',1,'https://finwiseconsult.netlify.app',1],
 ['Seliya-v2','Seliya, versie 2','Nederlandstalige gebeds- en lifestyle-app, tweede versie.','TypeScript','Expo, React Native','mob','2026-12',1],
 ['Islamic-Lifestyle-App','Seliya, versie 1','Eerste versie van de gebeds- en lifestyle-app, gebouwd met Expo en Expo Router.','TypeScript','Expo, React Native','mob','2026-12',1],
-['Consult-Website-OkaifsP.','Okaif Consult','Website met klantenportaal voor een AI-adviesbureau, tweetalig, met login.','TypeScript','Next.js 14, Tailwind, Netlify','app','2026-12',1],
+['Consult-Website-OkaifsP.','Okaif Consult','Website met klantenportaal voor een AI-adviesbureau, tweetalig, met login.','TypeScript','Next.js 14, Tailwind, Netlify','app','2026-12',1,'https://okaifs-consult.netlify.app',1],
 ['Photography-Website-Okaifs-Prod.','Okaifs Production','Website van mijn eigen foto- en videostudio, met projecten, galerij en boekingspagina.','HTML','HTML, JavaScript','site','2026-12',1,'https://www.okaifsproduction.be'],
 ['Paradise_Nursery','Paradise Nursery','Webwinkel voor kamerplanten met catalogus en winkelmandje dat totalen live berekent.','JavaScript','React, Redux','oef','2026-11',0],
 ['Advocatenkantoor-Landingspagina','Advocatenkantoor Eycken','Website voor een advocaat in Bilzen-Hoeselt, opgebouwd als een tijdschrift met afspraakformulier.','HTML','HTML, CSS, JavaScript','site','2026-11',1],
 ['Amicus-Consult','Amicus Consult','Website en huisstijl voor IT-beheer en webdesign voor kleine bedrijven in Vlaanderen.','HTML','HTML, JavaScript, Netlify','site','2026-11',1,'https://amicusconsult.netlify.app'],
-['Davinci-Beverst','Da Vinci Beverst','Website voor een Italiaans restaurant: menukaart, online afhaalbestellingen met kaartbetaling en reservaties.','TypeScript','TypeScript, PostgreSQL','app','2026-11',1],
-['Vanhan-BV','Vanhan','Website voor een boekhoud- en fiscaal kantoor in Tongeren, in twee ontwerpvoorstellen.','HTML','HTML, CSS','site','2026-11',1],
-['LB-Tattoo','Laura Buekers Tattoo','Website voor een tattoostudio in Wellen, met twee voorstellen voor de homepagina.','JavaScript','HTML, CSS, JavaScript','site','2026-10',0],
+['Davinci-Beverst','Da Vinci Beverst','Website voor een Italiaans restaurant: menukaart, online afhaalbestellingen met kaartbetaling en reservaties.','TypeScript','TypeScript, PostgreSQL','app','2026-11',1,'https://davinci-bilzen.netlify.app',1],
+['Vanhan-BV','Vanhan','Website voor een boekhoud- en fiscaal kantoor in Tongeren, in twee ontwerpvoorstellen.','HTML','HTML, CSS','site','2026-11',1,'https://vanhan.netlify.app'],
+['LB-Tattoo','Laura Buekers Tattoo','Website voor een tattoostudio in Wellen, met twee voorstellen voor de homepagina.','JavaScript','HTML, CSS, JavaScript','site','2026-10',0,'https://lb-tattoo-wellen.netlify.app'],
 ['Mail-Wijs-Website','MailWijs','Landingspagina voor e-mailautomatisering voor scholen.','HTML','HTML, Netlify','site','2026-10',1],
 ['Navalia-scroll-website','Navalia, scrollwebsite','Scrollwebsite voor een jachtwerf die boten verkoopt.','JavaScript','JavaScript, CSS','site','2026-10',1],
-['navalia-Jachten','Navalia Jachtwerf','Website voor een jachtwerf in Lummen: onderhoud, renovatie, nieuwbouw en stalling.','HTML','HTML','site','2026-10',1],
+['navalia-Jachten','Navalia Jachtwerf','Website voor een jachtwerf in Lummen: onderhoud, renovatie, nieuwbouw en stalling.','HTML','HTML','site','2026-10',1,'https://navalia-jachten.netlify.app'],
 ['Watch-Websites','Drie horlogewebsites','Drie losse websites in drie stijlen voor een handel in tweedehands luxehorloges.','HTML','HTML, CSS','site','2026-10',1],
-['Roomzi','Roomzi','Webproject in JavaScript, HTML en CSS.','JavaScript','JavaScript, CSS','site','2026-10',1],
+['Roomzi','Roomzi','Webproject in JavaScript, HTML en CSS.','JavaScript','JavaScript, CSS','site','2026-10',1,'https://roomzi.netlify.app'],
 ['Moving-Company-LLC','KBTS Express','Website voor een verhuisfirma met negen diensten en een offerteformulier.','HTML','HTML, Python','site','2026-10',1],
 ['Budget-Pal','Budget Pal','Persoonlijk financieel dashboard: rekeningen, facturen en spaardoelen, met geautomatiseerde tests.','HTML','JavaScript, Playwright','app','2026-10',1],
 ['Olivello-catering-Website','Olivello Catering','Website voor een cateraar in Limburg met menu en offerteformulier, plus het klantvoorstel.','HTML','HTML','site','2026-10',1],
@@ -283,9 +296,15 @@ const grid=document.getElementById('grid'),fil=document.getElementById('filters'
 let cur='Alle';
 function draw(){
   const list=cats[cur]?repos.filter(r=>r[5]===cats[cur]):repos;
-  grid.innerHTML=list.map(([n,t,d,l,tech,c,u,p,live])=>`<div class="repo"><h3>${esc(t)}${p?'<span class="tag">privé</span>':''}</h3><p>${esc(d)}</p><p class="stack2">${esc(tech)}</p><div class="meta"><span><i style="background:${colors[l]}"></i><b>${esc(n)}</b></span><span>${live?`<a class="live" href="${esc(live)}">Bekijk live</a> · `:''}${fmt(u)}</span></div></div>`).join('');
+  grid.innerHTML=list.map(([n,t,d,l,tech,c,u,p,live,nf])=>`<div class="repo"><h3>${esc(t)}${p?'<span class="tag">privé</span>':''}</h3><p>${esc(d)}</p><p class="stack2">${esc(tech)}</p><div class="meta"><span><i style="background:${colors[l]}"></i><b>${esc(n)}</b></span><span>${fmt(u)}</span></div>${live?`<div class="go"><a class="live" href="${esc(live)}" target="_blank" rel="noopener">Bekijk live ↗</a>${nf?'':`<button type="button" class="pv" data-u="${esc(live)}" data-t="${esc(t)}">Preview</button>`}<span class="url">${esc(live.replace(/^https?:\/\/(www\.)?/,''))}</span></div>`:''}</div>`).join('');
   fil.innerHTML=Object.keys(cats).map(k=>`<button aria-pressed="${k===cur}" data-c="${k}">${k}</button>`).join('');
 }
+const dlg=document.getElementById('pvd'),ifr=dlg.querySelector('iframe');
+grid.addEventListener('click',e=>{const b=e.target.closest('.pv');if(!b)return;
+  ifr.src=b.dataset.u;dlg.querySelector('h3').textContent=b.dataset.t;dlg.querySelector('a').href=b.dataset.u;dlg.showModal()});
+dlg.addEventListener('close',()=>{ifr.src='about:blank'});
+dlg.querySelector('.x').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 fil.addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=b.dataset.c;draw()}});
 draw();
 }
